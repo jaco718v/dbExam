@@ -4,8 +4,8 @@ import {
   PrimaryGeneratedColumn,
 } from "typeorm";
 
-@Entity('user')
-export class User {
+@Entity('game_user')
+export class GameUser {
     @PrimaryGeneratedColumn()
     id!: number;
 

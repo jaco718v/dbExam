@@ -17,7 +17,7 @@ import { Species } from "../entities/Species";
 import { Stock } from "../entities/Stock";
 import { WildEncounter } from "../entities/WildEncounter";
 
-import { User } from "../entities/User";
+import { User } from "../entities/GameUser";
 
 function getMysqlDataSourceByRole(role: string) {
   let connectionUrl = process.env.MYSQL_URL_BASE;

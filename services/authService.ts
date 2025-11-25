@@ -1,9 +1,9 @@
 import bcrypt from "bcrypt";
 import { Request, Response, NextFunction } from "express";
 import getMysqlDataSourceByRole from "../databases/mysqlConn.js";
-import { User } from "../entities/User.js";
+import { GameUser } from "../entities/GameUser.js";
 
-const userRepository = getMysqlDataSourceByRole("basic").getRepository(User);
+const userRepository = getMysqlDataSourceByRole("auth").getRepository(GameUser);
 const saltRounds = 14;
 
 function authenticate(req: Request, res: Response, next: NextFunction) {
@@ -16,9 +16,9 @@ function authenticate(req: Request, res: Response, next: NextFunction) {
 
 async function authorize(req: Request, res: Response, next: NextFunction) {
   const userData = await userRepository
-    .createQueryBuilder("user")
-    .select(["user.hashed_password", "user.role"])
-    .where("user.username = :username", { username: req.body.username })
+    .createQueryBuilder("game_user")
+    .select(["game_user.hashed_password", "game_user.role"])
+    .where("game_user.username = :username", { username: req.body.username })
     .getOne();
 
   if (userData && (await bcrypt.compare(req.body.password, userData.hashed_password || "")))
