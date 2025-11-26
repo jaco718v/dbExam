@@ -24,7 +24,7 @@ export class Pickup {
     @JoinColumn({ name: "consumable_id" })
     consumable!: Consumable;
     
-    @ManyToOne(() => Area, (area) => area.id)
+    @ManyToOne(() => Area, (area) => area.pickups)
     @JoinColumn({ name: "area_id" })
     area!: Area;
 
